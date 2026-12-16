@@ -37,6 +37,7 @@ WIDTHS = {
     "beds-wide": [720, 1080],
     "beds-tall": [540, 810],
     "dried-rows": [540, 810],
+    "logo-gold": [96, 320],
 }
 
 
@@ -45,7 +46,10 @@ def resized(name, width):
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "WEBP", quality=76, method=6)
+    if name.startswith("logo-"):
+        im.save(buf, "WEBP", quality=90, method=6, alpha_quality=100)
+    else:
+        im.save(buf, "WEBP", quality=76, method=6)
     return buf.getvalue()
 
 

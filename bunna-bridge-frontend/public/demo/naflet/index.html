@@ -55,7 +55,9 @@ h2 em { color: var(--gold-l); }
 .bar { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--bar); background: rgba(10,9,7,.86); color: var(--cream);
   backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); border-bottom: 1px solid var(--hair-g); }
 .bar .wrap { height: 100%; display: flex; align-items: center; gap: 30px; }
-.wordmark { display: flex; align-items: baseline; gap: 10px; flex: none; }
+.wordmark { display: flex; align-items: center; gap: 12px; flex: none; }
+.wordmark img { width: 40px; height: 40px; }
+.wordmark .wm { display: flex; align-items: baseline; gap: 10px; }
 .wordmark b { font: 500 26px/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-l); }
 .wordmark span { font: 500 9.5px var(--sans); letter-spacing: .4em; text-transform: uppercase; color: var(--muted-d); }
 .bar nav { display: flex; gap: 28px; margin-left: 10px; }
@@ -176,6 +178,7 @@ h2 em { color: var(--gold-l); }
 /* Close */
 .close { position: relative; overflow: hidden; padding: 150px 0 0; text-align: center; }
 .close .ghost { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font: italic 300 clamp(180px, 30vw, 460px)/1 var(--serif); color: rgba(224,192,92,.04); white-space: nowrap; pointer-events: none; }
+.close .emblem { position: relative; width: 132px; height: 132px; margin: 0 auto 34px; filter: drop-shadow(0 0 28px rgba(224,192,92,.18)); }
 .close h2 { position: relative; font-size: clamp(48px, 6.6vw, 96px); line-height: .98; }
 .close h2 em { display: block; }
 .close .lead { margin: 24px auto 36px; }
@@ -229,7 +232,7 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
 @media (max-width: 600px) {
   :root { --bar: 58px; }
   .wrap { padding: 0 22px; }
-  .wordmark b { font-size: 21px; } .wordmark span { display: none; }
+  .wordmark b { font-size: 21px; } .wordmark .wm span { display: none; } .wordmark img { width: 34px; height: 34px; }
   .hero .wrap { padding-bottom: 46px; }
   .hero .copy { width: 100%; align-self: stretch; }
   .hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--bar); }
@@ -254,7 +257,7 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
 
 <header class="bar">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="Naflet Coffee, back to top"><b>Naflet</b><span>Coffee</span></a>
+    <a class="wordmark" href="#top" aria-label="Naflet Coffee, back to top"><img src="img/logo-gold-96.webp" srcset="img/logo-gold-96.webp 96w, img/logo-gold-320.webp 320w" alt="" width="1735" height="1736"><span class="wm"><b>Naflet</b><span>Coffee</span></span></a>
     <nav aria-label="Sections"><a href="#origin">Origin</a><a href="#journey">Journey</a><a href="#bag">The coffee</a><a href="#passport">Traced</a></nav>
     <button class="btn btn-gold" type="button" data-order>Order</button>
   </div>
@@ -402,14 +405,14 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
 <section class="close" id="order">
   <div class="ghost" aria-hidden="true">Naflet</div>
   <div class="wrap">
-    <span class="label reveal" style="position:relative">Naflet Coffee</span>
+    <img class="emblem reveal" src="img/logo-gold-96.webp" srcset="img/logo-gold-96.webp 96w, img/logo-gold-320.webp 320w" alt="Naflet Coffee" width="1735" height="1736" loading="lazy">
     <h2 class="reveal">Bring Guji <em>home.</em></h2>
     <p class="lead reveal">Order a 500 g or 1 kg bag. We will confirm the price and delivery with you.</p>
     <button class="btn btn-gold reveal" type="button" data-order>Order a bag</button>
   </div>
   <footer>
     <div class="wrap">
-      <span class="wordmark"><b style="font-size:20px">Naflet</b><span>Coffee</span></span>
+      <span class="wordmark"><img src="img/logo-gold-96.webp" srcset="img/logo-gold-96.webp 96w, img/logo-gold-320.webp 320w" alt="" width="1735" height="1736" loading="lazy"><span class="wm"><b style="font-size:20px">Naflet</b><span>Coffee</span></span></span>
       <span>Single origin · Guji, Ethiopia</span>
       <span>Traced with Beersheba · bunnabridge.pro.et</span>
     </div>
