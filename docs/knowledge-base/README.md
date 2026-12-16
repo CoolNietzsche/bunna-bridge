@@ -21,6 +21,7 @@ This folder is the **single starting point** for anyone (human or AI) picking up
 | 13 | [13-farmer-registration-readiness.md](13-farmer-registration-readiness.md) | Plan: what is left before registering real farmers (blockers, gaps, pilot) |
 | 14 | [14-workspaces-and-subscriptions.md](14-workspaces-and-subscriptions.md) | Plan: a workspace per client (shared database, workspace-owned records) and subscription plans |
 | 15 | [15-pilot-guji-hambela.md](15-pilot-guji-hambela.md) | Pilot plan: registering farmers in Hambela (Guji): location, people, equipment, system preparation, daily operations |
+| 16 | [16-server-move-and-map-data.md](16-server-move-and-map-data.md) | Plan: move to a bigger server of our own, and load the forest map data (Hansen, JRC 2020) area by area |
 
 ## Source-of-truth order
 
