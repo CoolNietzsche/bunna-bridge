@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0907">
+<title>Naflet Coffee · Single origin Guji, Ethiopia</title>
+<meta name="description" content="Naflet Coffee: single-origin Ethiopian coffee from Guji, sun-dried on raised beds and traced with Beersheba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Naflet Coffee story page. Brand world taken from the bag: matte black and gold foil.
+   Mobile first (QR scans), photos served small and lazily, one action always in reach. */
+:root {
+  --black: #0A0907; --black-2: #12100C; --black-3: #1C1913;
+  --cream: #F5EFE2; --paper: #FBF8F1;
+  --ink: #15120D; --muted: #6E6556; --muted-d: #A79C88;
+  --gold: #B8952E; --gold-l: #E0C05C; --gold-xl: #EFD88E;
+  --hair: rgba(21,18,13,.12); --hair-d: rgba(245,239,226,.12); --hair-g: rgba(224,192,92,.22);
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --w: 1240px; --bar: 64px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--bar); }
+body { margin: 0; background: var(--black); color: var(--cream); font: 300 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 32px; }
+.label { font: 500 11px var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold-l); }
+.light .label { color: var(--gold); }
+em { font-style: italic; }
+.light { background: var(--cream); color: var(--ink); }
+:focus-visible { outline: 1px solid var(--gold-l); outline-offset: 4px; }
+.light :focus-visible { outline-color: var(--gold); }
+h2 { font: 300 clamp(40px, 5.2vw, 74px)/1.02 var(--serif); margin: 16px 0 0; letter-spacing: -.01em; }
+h2 em { color: var(--gold-l); }
+.light h2 em { color: var(--gold); }
+.lead { font-size: 17px; color: var(--muted-d); max-width: 30em; margin: 22px 0 0; }
+.light .lead { color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 54px; padding: 0 30px; border-radius: 999px; font: 500 12.5px var(--sans);
+  letter-spacing: .18em; text-transform: uppercase; border: 1px solid transparent; cursor: pointer; transition: background .3s, border-color .3s, color .3s; white-space: nowrap; }
+.btn-gold { background: var(--gold-l); color: var(--black); }
+.btn-gold:hover { background: var(--gold-xl); }
+.btn-ghost { background: transparent; border-color: rgba(245,239,226,.38); color: var(--cream); }
+.btn-ghost:hover { border-color: var(--cream); }
+.btn-ink { background: var(--ink); color: var(--cream); }
+.btn-ink:hover { background: var(--gold); color: var(--black); }
+
+/* Bar */
+.bar { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--bar); background: rgba(10,9,7,.86); color: var(--cream);
+  backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); border-bottom: 1px solid var(--hair-g); }
+.bar .wrap { height: 100%; display: flex; align-items: center; gap: 30px; }
+.wordmark { display: flex; align-items: baseline; gap: 10px; flex: none; }
+.wordmark b { font: 500 26px/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-l); }
+.wordmark span { font: 500 9.5px var(--sans); letter-spacing: .4em; text-transform: uppercase; color: var(--muted-d); }
+.bar nav { display: flex; gap: 28px; margin-left: 10px; }
+.bar nav a { font: 400 11px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted-d); transition: color .2s; }
+.bar nav a:hover { color: var(--gold-l); }
+.bar .btn { margin-left: auto; height: 38px; padding: 0 20px; font-size: 11px; }
+
+/* Hero: the bags on the drying beds, full bleed */
+.hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
+.hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero picture img { object-fit: cover; object-position: 22% 55%; transform: scale(1.06); animation: settle 2.6s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes settle { to { transform: scale(1); } }
+.hero::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,9,7,.5) 0%, rgba(10,9,7,0) 26%, rgba(10,9,7,.1) 60%, rgba(10,9,7,.85) 100%),
+              linear-gradient(270deg, rgba(10,9,7,.88) 0%, rgba(10,9,7,.55) 36%, rgba(10,9,7,0) 62%); }
+.hero .wrap { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 72px; }
+.hero .copy { align-self: flex-end; width: min(560px, 46%); }
+.hero h1 { font: 300 clamp(50px, 7.4vw, 112px)/.94 var(--serif); margin: 22px 0 0; letter-spacing: -.015em; max-width: 9.5em; }
+.hero h1 em { color: var(--gold-l); }
+.hero .sub { font-size: 18px; color: rgba(245,239,226,.82); margin: 24px 0 36px; max-width: 28em; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.in-up { opacity: 0; transform: translateY(24px); animation: up 1.3s cubic-bezier(.2,.7,.2,1) forwards; }
+.d1 { animation-delay: .3s; } .d2 { animation-delay: .45s; } .d3 { animation-delay: .65s; } .d4 { animation-delay: .8s; }
+@keyframes up { to { opacity: 1; transform: none; } }
+
+/* Statement */
+.statement { padding: 160px 0 140px; text-align: center; }
+.statement p { font: 300 clamp(30px, 4.3vw, 60px)/1.18 var(--serif); margin: 34px auto 0; max-width: 17em; }
+.statement .w { color: rgba(21,18,13,.14); transition: color .4s ease; }
+.statement .w.on { color: var(--ink); }
+.statement .w.gold.on { color: var(--gold); font-style: italic; }
+
+/* Split chapters */
+.split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.split .photo { position: relative; overflow: hidden; min-height: 560px; }
+.split .photo img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; will-change: transform; }
+.split .text { display: flex; align-items: center; padding: 110px 70px; }
+.split .text > div { max-width: 480px; }
+.split.flip .photo { order: 2; }
+.split.flip .text { justify-content: flex-end; }
+.fact { display: flex; gap: 36px; margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--hair-d); }
+.light .fact { border-color: var(--hair); }
+.fact b { display: block; font: 300 40px/1 var(--serif); color: var(--gold-l); }
+.light .fact b { color: var(--gold); }
+.fact span { font: 500 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted-d); }
+.light .fact span { color: var(--muted); }
+
+/* Journey: pinned, cards slide sideways as you scroll down */
+.hs { position: relative; }
+.hs-stick { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 5vh; }
+.hs .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+.hs-progress { display: flex; align-items: center; gap: 16px; font: 400 12px var(--sans); letter-spacing: .2em; color: var(--muted-d); }
+.hs-progress .rail { width: 160px; height: 1px; background: var(--hair-d); position: relative; }
+.hs-progress .rail i { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--gold-l); }
+.hs-track { display: flex; gap: 30px; padding: 0 max(32px, calc((100vw - var(--w)) / 2 + 32px)); width: max-content; will-change: transform; }
+.slide { flex: 0 0 auto; width: min(420px, 70vw, calc((100svh - var(--bar) - 300px) * .8)); transform-origin: 50% 60%; will-change: transform, opacity; }
+.slide .ph { aspect-ratio: 4/5; border-radius: 4px; overflow: hidden; background: var(--black-3); }
+.slide .ph img { width: 118%; max-width: none; height: 100%; object-fit: cover; margin-left: -9%; will-change: transform; }
+.slide .t { display: flex; gap: 16px; margin-top: 20px; align-items: baseline; }
+.slide .t i { font: italic 300 28px var(--serif); color: var(--gold-l); min-width: 40px; }
+.slide .t b { display: block; font: 400 25px var(--serif); margin-bottom: 4px; }
+.slide .t p { margin: 0; color: var(--muted-d); font-size: 15px; }
+.hs.static .hs-stick { position: static; height: auto; padding: 120px 0 100px; }
+.hs.static .hs-track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hs.static .slide { scroll-snap-align: start; }
+
+/* Full-bleed band */
+.band { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
+.band picture, .band picture img { position: absolute; left: 0; top: -10%; width: 100%; height: 120%; }
+.band picture img { object-fit: cover; will-change: transform; }
+.band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,9,7,.9) 0%, rgba(10,9,7,.1) 22%, rgba(10,9,7,.15) 50%, rgba(10,9,7,.9) 100%); }
+.band .cap { position: absolute; z-index: 1; left: 0; right: 0; bottom: 70px; }
+.band h2 { font-size: clamp(46px, 6.4vw, 96px); line-height: .96; }
+
+/* People: two photos, editorial */
+.people { padding: 140px 0; }
+.people .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; margin-top: 64px; align-items: end; }
+.people figure { margin: 0; }
+.people .ph { overflow: hidden; border-radius: 4px; }
+.people .ph img { width: 100%; height: 100%; object-fit: cover; }
+.people .a .ph { aspect-ratio: 4/3; }
+.people .b .ph { aspect-ratio: 1/1; }
+.people figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* The bag */
+.bag { padding: 140px 0; background: radial-gradient(60% 70% at 30% 50%, #1D1911, var(--black) 70%); }
+.bag .cols { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+.bag .shot { position: relative; aspect-ratio: 3/4; border-radius: 4px; overflow: hidden; box-shadow: 0 50px 80px -40px rgba(0,0,0,.8); }
+.bag .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.specs { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair-d); margin: 34px 0 36px; }
+.specs div { padding: 16px 0; border-bottom: 1px solid var(--hair-d); }
+.specs div:nth-child(odd) { padding-right: 18px; }
+.specs small { display: block; font: 500 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted-d); margin-bottom: 4px; }
+.specs b { font: 400 22px var(--serif); }
+.sizes { display: flex; gap: 10px; margin-bottom: 30px; }
+.sizes span { border: 1px solid var(--hair-g); border-radius: 999px; padding: 8px 18px; font: 500 12px var(--sans); letter-spacing: .12em; color: var(--gold-l); }
+
+/* Brew it your way */
+.brew { padding: 140px 0 120px; }
+.brew .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 64px; }
+.brew .ph { aspect-ratio: 4/5; overflow: hidden; border-radius: 4px; }
+.brew .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.brew article:hover .ph img { transform: scale(1.04); }
+.brew h3 { font: 400 28px var(--serif); margin: 20px 0 6px; }
+.brew p { margin: 0; color: var(--muted-d); font-size: 15px; }
+
+/* Passport */
+.passport { padding: 140px 0; }
+.passport .cols { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: start; }
+.steps-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); counter-reset: s; }
+.steps-list li { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--hair); }
+.steps-list li::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: italic 300 28px var(--serif); color: var(--gold); }
+.steps-list b { display: block; font: 400 24px/1.2 var(--serif); }
+.steps-list small { display: block; font-size: 14px; color: var(--muted); margin-top: 4px; }
+.seal { margin-top: 44px; width: 170px; height: 170px; color: var(--gold); }
+.seal text { font: 500 10.5px var(--sans); letter-spacing: 3.2px; fill: currentColor; text-transform: uppercase; }
+
+/* Close */
+.close { position: relative; overflow: hidden; padding: 150px 0 0; text-align: center; }
+.close .ghost { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font: italic 300 clamp(180px, 30vw, 460px)/1 var(--serif); color: rgba(224,192,92,.04); white-space: nowrap; pointer-events: none; }
+.close h2 { position: relative; font-size: clamp(48px, 6.6vw, 96px); line-height: .98; }
+.close h2 em { display: block; }
+.close .lead { margin: 24px auto 36px; }
+footer { position: relative; margin-top: 120px; border-top: 1px solid var(--hair-g); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 36px; font-size: 12px; color: var(--muted-d); }
+
+/* Request sheet */
+dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: none; max-height: none; width: 100%; height: 100%; }
+dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sheet { position: absolute; right: 0; top: 0; bottom: 0; width: min(480px, 100%); background: var(--paper); overflow-y: auto; padding: 34px 34px 40px; box-shadow: -30px 0 80px rgba(0,0,0,.4); animation: slidein .45s cubic-bezier(.2,.7,.2,1); }
+@keyframes slidein { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet .top { display: flex; justify-content: space-between; align-items: center; }
+.sheet .x { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--hair); background: transparent; cursor: pointer; color: var(--ink); }
+.sheet .item { display: flex; gap: 16px; align-items: center; margin: 24px 0; padding: 14px; border: 1px solid var(--hair); border-radius: 14px; background: #fff; }
+.sheet .item img { width: 64px; height: 84px; object-fit: cover; border-radius: 6px; }
+.sheet .item b { display: block; font: 400 25px/1.1 var(--serif); }
+.sheet .item span { font-size: 14px; color: var(--muted); }
+.sheet h3 { font: 300 34px/1.1 var(--serif); margin: 0; }
+.field { display: block; margin-bottom: 16px; }
+.field > span { display: block; font: 500 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.field input, .field select { width: 100%; height: 50px; border-radius: 12px; border: 1px solid rgba(21,18,13,.2); background: #fff; padding: 0 16px; font: 400 16px var(--sans); color: var(--ink); }
+.field input:focus, .field select:focus { outline: 2px solid var(--gold-l); outline-offset: 0; border-color: var(--gold); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice label { position: relative; border: 1px solid rgba(21,18,13,.2); border-radius: 12px; padding: 14px; cursor: pointer; background: #fff; font-size: 14px; line-height: 1.4; }
+.choice label b { display: block; font-weight: 500; margin-bottom: 2px; }
+.choice input { position: absolute; opacity: 0; }
+.choice label:has(input:checked) { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: #FFFBEF; }
+.choice label:has(input:focus-visible) { outline: 2px solid var(--gold-l); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sheet .btn { width: 100%; margin-top: 8px; }
+.sheet .err { color: #9B2C1F; font-size: 14px; margin: 12px 0 0; min-height: 1em; }
+.sheet .fine { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+.done { text-align: center; padding: 40px 0; }
+.done .tick { width: 74px; height: 74px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; margin: 0 auto 24px; color: var(--gold); }
+.done p { color: var(--muted); margin: 14px auto 28px; max-width: 22em; }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal, .in-up { opacity: 1; transform: none; } .statement .w { color: var(--ink); } }
+
+@media (max-width: 980px) {
+  .bar nav { display: none; }
+  .split, .split.flip { grid-template-columns: 1fr; min-height: auto; }
+  .split .photo, .split.flip .photo { order: -1; min-height: 0; height: 72vh; }
+  .split .text, .split.flip .text { justify-content: flex-start; padding: 54px 32px 80px; }
+  .people .grid, .bag .cols, .passport .cols { grid-template-columns: 1fr; gap: 34px; }
+  .brew .grid { grid-template-columns: 1fr; }
+  .brew .ph { aspect-ratio: 4/3; }
+}
+@media (max-width: 600px) {
+  :root { --bar: 58px; }
+  .wrap { padding: 0 22px; }
+  .wordmark b { font-size: 21px; } .wordmark span { display: none; }
+  .hero .wrap { padding-bottom: 46px; }
+  .hero .copy { width: 100%; align-self: stretch; }
+  .hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--bar); }
+  .hero picture { position: relative; display: block; height: 50svh; flex: none; }
+  .hero picture img { object-position: 50% 10%; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .hero::after { display: none; }
+  .hero .wrap { height: auto; flex: 1; justify-content: flex-start; padding-top: 6px; }
+  .hero h1 { font-size: 48px; }
+  .hero .sub { font-size: 16px; }
+  .ctas .btn { flex: 1 1 100%; }
+  .statement { padding: 110px 0 90px; }
+  .split .text, .split.flip .text { padding: 44px 22px 70px; }
+  .fact { gap: 24px; } .fact b { font-size: 32px; }
+  .band { height: 80vh; }
+  .people, .bag, .brew, .passport { padding: 100px 0; }
+  .row2, .choice { grid-template-columns: 1fr; }
+  .sheet { padding: 24px 22px 34px; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="#top" aria-label="Naflet Coffee, back to top"><b>Naflet</b><span>Coffee</span></a>
+    <nav aria-label="Sections"><a href="#origin">Origin</a><a href="#journey">Journey</a><a href="#bag">The coffee</a><a href="#passport">Traced</a></nav>
+    <button class="btn btn-gold" type="button" data-order>Order</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <picture>
+    <source media="(max-width: 700px)" srcset="{{SET:bag-standing}}" sizes="100vw">
+    <img src="{{IMG:hero-bags}}" sizes="100vw" fetchpriority="high" alt="Two black and gold bags of Naflet Coffee resting on drying beds of coffee cherries in Guji">
+  </picture>
+  <div class="wrap">
+    <div class="copy">
+    <p class="label in-up d1">Single origin · Guji, Ethiopia</p>
+    <h1 class="in-up d2">From the Guji sun <em>to your cup.</em></h1>
+    <p class="sub in-up d3">Sun-dried on raised beds in the highlands of Guji, sealed in black and gold.</p>
+    <div class="ctas in-up d4">
+      <button class="btn btn-gold" type="button" data-order>Order a bag</button>
+      <a class="btn btn-ghost" href="#origin">Discover the origin</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="light statement">
+  <div class="wrap">
+    <span class="label">Naflet Coffee · Guji</span>
+    <p id="statement">Every cherry is picked ripe, sorted by hand and turned on raised beds under the Guji sun until it is ready.</p>
+  </div>
+</section>
+
+<section class="split" id="origin">
+  <div class="photo"><img data-speed=".08" src="{{IMG:blossom}}" sizes="(max-width: 980px) 70vw, 50vw" loading="lazy" decoding="async" alt="White coffee blossoms on a branch"></div>
+  <div class="text"><div class="reveal">
+    <span class="label">Where it begins</span>
+    <h2>It starts with <em>a flower.</em></h2>
+    <p class="lead">Coffee blossoms open for only a few days, white and scented like jasmine. Months later the same branches hang heavy with cherries.</p>
+  </div></div>
+</section>
+
+<section class="split flip">
+  <div class="photo"><img data-speed=".08" src="{{IMG:hand-cherries}}" sizes="(max-width: 980px) 70vw, 50vw" loading="lazy" decoding="async" alt="A hand holding freshly picked red coffee cherries over a full sack"></div>
+  <div class="text"><div class="reveal">
+    <span class="label">The harvest</span>
+    <h2>Picked by hand, <em>only when red.</em></h2>
+    <p class="lead">Ripe cherries are picked one by one and carried in sacks to the washing station, where the sorting begins the same day.</p>
+  </div></div>
+</section>
+
+<section class="journey" id="journey">
+  <div class="hs" id="hs">
+    <div class="hs-stick">
+      <div class="wrap head">
+        <div><span class="label">The journey</span><h2>From blossom <em>to bag</em></h2></div>
+        <div class="hs-progress" aria-hidden="true"><span id="hsNo">01</span><span class="rail"><i id="hsBar"></i></span><span>07</span></div>
+      </div>
+      <div class="hs-track" id="hsTrack">
+        <article class="slide"><div class="ph"><img src="{{IMG:tree-cherries}}" sizes="(max-width: 600px) 45vw, 420px" loading="lazy" decoding="async" alt="Ripe coffee cherries on the tree"></div><div class="t"><i>i.</i><div><b>On the tree</b><p>Cherries ripen slowly in the highland shade.</p></div></div></article>
+        <article class="slide"><div class="ph"><img src="{{IMG:sorting-scoop}}" sizes="(max-width: 600px) 45vw, 420px" loading="lazy" decoding="async" alt="A scoop of red cherries held over a drying bed"></div><div class="t"><i>ii.</i><div><b>Sorted</b><p>Underripe and damaged cherries are taken out by hand.</p></div></div></article>
+        <article class="slide"><div class="ph"><img src="{{IMG:red-rows}}" sizes="(max-width: 600px) 45vw, 420px" loading="lazy" decoding="async" alt="Long raised beds covered in red cherries"></div><div class="t"><i>iii.</i><div><b>Laid out to dry</b><p>Spread thin on raised beds so air moves all around.</p></div></div></article>
+        <article class="slide"><div class="ph"><img src="{{IMG:sunset-beds}}" sizes="(max-width: 600px) 45vw, 420px" loading="lazy" decoding="async" alt="The sun setting over drying beds"></div><div class="t"><i>iv.</i><div><b>Turned daily</b><p>Turned by hand through the day, for weeks.</p></div></div></article>
+        <article class="slide"><div class="ph"><img src="{{IMG:dried-rows}}" sizes="(max-width: 600px) 45vw, 420px" loading="lazy" decoding="async" alt="Rows of dark, dried coffee cherries on raised beds"></div><div class="t"><i>v.</i><div><b>Ready</b><p>Dried until the cherries turn deep and dark.</p></div></div></article>
+        <article class="slide"><div class="ph"><img src="{{IMG:roasted-beans}}" sizes="(max-width: 600px) 45vw, 420px" loading="lazy" decoding="async" alt="Freshly roasted coffee beans"></div><div class="t"><i>vi.</i><div><b>Roasted</b><p>Roasted to bring out what the sun put in.</p></div></div></article>
+        <article class="slide"><div class="ph"><img src="{{IMG:bag-standing}}" sizes="(max-width: 600px) 45vw, 420px" loading="lazy" decoding="async" alt="A Naflet Coffee bag standing on dried cherries"></div><div class="t"><i>vii.</i><div><b>Sealed</b><p>Packed in black and gold, ready for your cup.</p></div></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <picture>
+    <source media="(max-width: 700px)" srcset="{{SET:beds-tall}}" sizes="100vw">
+    <img data-speed=".14" src="{{IMG:beds-wide}}" sizes="100vw" loading="lazy" decoding="async" alt="Rows of raised drying beds under a wide sky in Guji">
+  </picture>
+  <div class="cap"><div class="wrap">
+    <span class="label reveal">Guji, Ethiopia</span>
+    <h2 class="reveal">Dried slowly, <em>under an open sky.</em></h2>
+  </div></div>
+</section>
+
+<section class="light people">
+  <div class="wrap">
+    <div class="reveal"><span class="label">The people behind it</span><h2>Every cherry <em>passes through hands.</em></h2>
+      <p class="lead">At the station, teams spread, sort and turn the coffee from morning to evening. Nothing on these beds is rushed.</p></div>
+    <div class="grid">
+      <figure class="a reveal"><div class="ph"><img src="{{IMG:hands-beds}}" sizes="(max-width: 980px) 100vw, 680px" loading="lazy" decoding="async" alt="Workers sorting coffee on raised drying beds"></div><figcaption>Sorting on the beds, Guji.</figcaption></figure>
+      <figure class="b reveal"><div class="ph"><img src="{{IMG:drying-team}}" sizes="(max-width: 980px) 60vw, 500px" loading="lazy" decoding="async" alt="A member of the Naflet team at the drying beds with two bags of Naflet Coffee"></div><figcaption>At the drying beds with the first bags.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="bag" id="bag">
+  <div class="wrap cols">
+    <div class="shot reveal"><img src="{{IMG:bag-standing}}" sizes="(max-width: 980px) 100vw, 520px" loading="lazy" decoding="async" alt="The Naflet Coffee bag, black with gold foil, Ethiopian single origin"></div>
+    <div class="reveal">
+      <span class="label">The coffee</span>
+      <h2>Ethiopian. <em>Single origin.</em></h2>
+      <p class="lead">One region, one season, nothing blended in.</p>
+      <div class="specs">
+        <div><small>Origin</small><b>Guji, Ethiopia</b></div>
+        <div><small>Coffee</small><b>Single origin</b></div>
+        <div><small>Drying</small><b>Raised beds, sun-dried</b></div>
+        <div><small>Packed</small><b>Black and gold bag</b></div>
+      </div>
+      <div class="sizes" aria-label="Sizes"><span>500 g</span><span>1 kg</span></div>
+      <button class="btn btn-gold" type="button" data-order>Order a bag</button>
+    </div>
+  </div>
+</section>
+
+<section class="brew" id="brew">
+  <div class="wrap">
+    <div class="reveal"><span class="label">In the cup</span><h2>Brew it <em>your way.</em></h2></div>
+    <div class="grid">
+      <article class="reveal"><div class="ph"><img src="{{IMG:espresso}}" sizes="(max-width: 980px) 100vw, 400px" loading="lazy" decoding="async" alt="Freshly ground coffee in an espresso portafilter"></div><h3>Espresso</h3><p>Ground fine, pulled short and strong.</p></article>
+      <article class="reveal"><div class="ph"><img src="{{IMG:ground-spoon}}" sizes="(max-width: 980px) 100vw, 400px" loading="lazy" decoding="async" alt="A spoon of freshly ground coffee on roasted beans"></div><h3>Fresh ground</h3><p>Grind just before brewing for the fullest aroma.</p></article>
+      <article class="reveal"><div class="ph"><img src="{{IMG:iced}}" sizes="(max-width: 980px) 100vw, 400px" loading="lazy" decoding="async" alt="Iced coffee with orange slices in front of Naflet bags"></div><h3>Over ice</h3><p>Brewed strong, poured over ice, finished with orange.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="light passport" id="passport">
+  <div class="wrap cols">
+    <div class="reveal">
+      <span class="label">Traced with Beersheba</span>
+      <h2>A passport <em>for every lot.</em></h2>
+      <p class="lead">Naflet lots can carry a Beersheba digital passport: scan the code on the bag and see where the coffee came from.</p>
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Traced to the root by Beersheba">
+        <defs><path id="ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <text><textPath href="#ring">Traced to the root · Verified to the sky ·</textPath></text>
+        <path d="M84 101l11 11 22-24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <ol class="steps-list reveal">
+      <li><div><b>The farms, mapped</b><small>Every plot that supplies the lot, located and outlined on site.</small></div></li>
+      <li><div><b>Forest checked</b><small>Each plot checked against satellite forest data, as the EU requires.</small></div></li>
+      <li><div><b>Farmers on record</b><small>Consent, deliveries and payments recorded for each farmer.</small></div></li>
+      <li><div><b>Cleared for export</b><small>The lot passes seven export checks before it leaves Ethiopia.</small></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="close" id="order">
+  <div class="ghost" aria-hidden="true">Naflet</div>
+  <div class="wrap">
+    <span class="label reveal" style="position:relative">Naflet Coffee</span>
+    <h2 class="reveal">Bring Guji <em>home.</em></h2>
+    <p class="lead reveal">Order a 500 g or 1 kg bag. We will confirm the price and delivery with you.</p>
+    <button class="btn btn-gold reveal" type="button" data-order>Order a bag</button>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span class="wordmark"><b style="font-size:20px">Naflet</b><span>Coffee</span></span>
+      <span>Single origin · Guji, Ethiopia</span>
+      <span>Traced with Beersheba · bunnabridge.pro.et</span>
+    </div>
+  </footer>
+</section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="top"><span class="label" style="color:var(--gold)">Order</span><button class="x" type="button" data-close aria-label="Close">&#10005;</button></div>
+    <div id="formView">
+      <div class="item"><img src="{{IMG:bag-standing}}" sizes="64px" loading="lazy" alt=""><div><b id="sheetTitle">Naflet Coffee</b><span>Ethiopian single origin · Guji</span></div></div>
+      <form id="orderForm" novalidate>
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <div class="row2">
+          <label class="field"><span>Size</span><select name="size"><option value="500 g">500 g</option><option value="1 kg">1 kg</option></select></label>
+          <label class="field"><span>Bags</span><select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select></label>
+        </div>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <div class="field" role="radiogroup" aria-label="Where should it go?"><span>Where should it go?</span>
+          <div class="choice">
+            <label><input type="radio" name="method" value="addis" checked><b>Addis Ababa</b>Delivered in the city</label>
+            <label><input type="radio" name="method" value="abroad"><b>Abroad</b>Shipped to you</label>
+          </div>
+        </div>
+        <label class="field"><span>Country</span><input name="country" autocomplete="country-name" required maxlength="80" value="Ethiopia"></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-ink" type="submit" id="send">Send order request</button>
+        <p class="err" id="err" role="alert"></p>
+        <p class="fine">No payment now. We will contact you to confirm the price, payment and delivery.</p>
+      </form>
+    </div>
+    <div class="done" id="doneView" hidden>
+      <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Thank you<span id="doneName"></span>.</h3>
+      <p id="doneText">Your order request is in. We will contact you to confirm.</p>
+      <button class="btn btn-ink" type="button" data-close>Back to the story</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Statement: words light up as it scrolls through.
+  const st = $('#statement');
+  const gold = new Set(['ripe,', 'hand', 'sun']);
+  st.innerHTML = st.textContent.split(' ').map((w) => `<span class="w${gold.has(w) ? ' gold' : ''}">${w}</span>`).join(' ');
+  const words = $$('.w', st);
+  const par = $$('[data-speed]');
+  function onScroll() {
+    const vh = window.innerHeight;
+    const r = st.getBoundingClientRect();
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < n));
+    if (!reduce) par.forEach((el) => {
+      const host = el.closest('.photo, .band') || el.parentElement;
+      const b = host.getBoundingClientRect();
+      if (b.bottom > 0 && b.top < vh) el.style.transform = `translate3d(0, ${(b.top * -parseFloat(el.dataset.speed)).toFixed(1)}px, 0)`;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // Journey: pins, and the cards glide sideways with a soft spring.
+  const hs = $('#hs'), hsTrack = $('#hsTrack'), cards = $$('.slide', hsTrack), hsBar = $('#hsBar'), hsNo = $('#hsNo');
+  let hsDist = 0, hsTarget = 0, hsX = 0, hsRun = false;
+  function hsSize() {
+    if (reduce) { hs.classList.add('static'); return; }
+    hsDist = Math.max(0, hsTrack.scrollWidth - window.innerWidth);
+    hs.style.height = `${hsDist + window.innerHeight}px`;
+  }
+  function hsFrame() {
+    hsX += (hsTarget - hsX) * .12;
+    if (Math.abs(hsTarget - hsX) < .3) hsX = hsTarget;
+    hsTrack.style.transform = `translate3d(${(-hsX).toFixed(1)}px, 0, 0)`;
+    const vw = window.innerWidth;
+    cards.forEach((c) => {
+      const r = c.getBoundingClientRect();
+      const d = (r.left + r.width / 2 - vw / 2) / vw;
+      const a = Math.min(1, Math.abs(d));
+      c.style.transform = `scale(${(1 - a * .08).toFixed(3)})`;
+      c.style.opacity = (1 - a * .45).toFixed(3);
+      const im = c.querySelector('.ph img');
+      if (im) im.style.transform = `translate3d(${(d * -36).toFixed(1)}px, 0, 0)`;
+    });
+    const p = hsDist ? hsX / hsDist : 0;
+    hsBar.style.width = `${(p * 100).toFixed(1)}%`;
+    hsNo.textContent = String(Math.min(cards.length, 1 + Math.round(p * (cards.length - 1)))).padStart(2, '0');
+    if (hsX !== hsTarget) requestAnimationFrame(hsFrame); else hsRun = false;
+  }
+  function hsScroll() {
+    if (reduce) return;
+    hsTarget = Math.min(hsDist, Math.max(0, -hs.getBoundingClientRect().top));
+    if (!hsRun) { hsRun = true; requestAnimationFrame(hsFrame); }
+  }
+  hsSize();
+  window.addEventListener('resize', () => { hsSize(); hsScroll(); });
+  window.addEventListener('load', () => { hsSize(); hsScroll(); });
+  window.addEventListener('scroll', hsScroll, { passive: true });
+  hsScroll();
+
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 }) : null;
+  $$('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+  // Order sheet: sends to the platform's enquiry inbox (POST /api/v1/market/leads/).
+  const sheet = $('#sheet'), form = $('#orderForm'), err = $('#err'), send = $('#send');
+  let opener = null;
+  $$('[data-order]').forEach((b) => b.addEventListener('click', () => {
+    opener = b; $('#formView').hidden = false; $('#doneView').hidden = true; err.textContent = '';
+    sheet.showModal(); setTimeout(() => form.name.focus(), 50);
+  }));
+  $$('[data-close]').forEach((b) => b.addEventListener('click', () => sheet.close()));
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('close', () => opener && opener.focus());
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const name = form.name.value.trim(), email = form.email.value.trim(), country = form.country.value.trim();
+    if (!name) { err.textContent = 'Please add your name.'; form.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please check your email address.'; form.email.focus(); return; }
+    if (!country) { err.textContent = 'Please add your country.'; form.country.focus(); return; }
+    const qty = Number(form.qty.value), size = form.size.value;
+    const where = form.method.value === 'abroad' ? 'Ship abroad' : 'Deliver in Addis Ababa';
+    const payload = {
+      role: 'other', name, email, country, phone: form.phone.value.trim(),
+      company: 'Naflet Coffee',
+      volume: `${qty} × ${size} bag`,
+      source: 'demo:naflet',
+      message: `Naflet Coffee order request: ${qty} × ${size} bag (Ethiopian single origin, Guji).\n${where}.`,
+      website: form.website.value,
+    };
+    send.disabled = true; send.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/v1/market/leads/', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      if (res.status === 429) throw new Error('Too many requests from this connection. Please try again in a little while.');
+      if (!res.ok) {
+        let msg = 'The request could not be sent. Please check the details and try again.';
+        try { const data = await res.json(); const first = Object.values(data)[0]; if (Array.isArray(first) && first[0]) msg = String(first[0]); } catch (_) { /* keep default */ }
+        throw new Error(msg);
+      }
+      $('#doneName').textContent = `, ${name.split(' ')[0]}`;
+      $('#doneText').textContent = `Your request for ${qty} × ${size} is in. We will contact you at ${email} to confirm the price and ${form.method.value === 'abroad' ? 'shipping' : 'delivery'}.`;
+      $('#formView').hidden = true; $('#doneView').hidden = false;
+      form.reset();
+    } catch (ex) {
+      err.textContent = ex instanceof TypeError ? 'No connection right now. Please try again when you are back online.' : ex.message;
+    } finally {
+      send.disabled = false; send.textContent = 'Send order request';
+    }
+  });
+})();
+</script>
+</body>
+</html>
