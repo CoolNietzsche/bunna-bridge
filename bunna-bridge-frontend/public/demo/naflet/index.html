@@ -83,6 +83,14 @@ h2 em { color: var(--gold-l); }
 .d1 { animation-delay: .3s; } .d2 { animation-delay: .45s; } .d3 { animation-delay: .65s; } .d4 { animation-delay: .8s; }
 @keyframes up { to { opacity: 1; transform: none; } }
 
+/* Hotel welcome (only when opened from the hotel QR code: ?at=skylight) */
+.hotel-only { display: none !important; }
+body.at-hotel .hotel-only { display: revert !important; }
+.welcome { margin: 22px 0 0; padding: 14px 18px; border: 1px solid var(--hair-g); border-left: 2px solid var(--gold-l); border-radius: 4px;
+  background: rgba(10,9,7,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); max-width: 30em; }
+.welcome b { display: block; font: 500 10.5px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold-l); }
+.welcome span { display: block; margin-top: 6px; font: italic 300 18px/1.35 var(--serif); color: var(--cream); }
+
 /* Statement */
 .statement { padding: 160px 0 140px; text-align: center; }
 .statement p { font: 300 clamp(30px, 4.3vw, 60px)/1.18 var(--serif); margin: 34px auto 0; max-width: 17em; }
@@ -152,7 +160,7 @@ h2 em { color: var(--gold-l); }
 .specs div:nth-child(odd) { padding-right: 18px; }
 .specs small { display: block; font: 500 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted-d); margin-bottom: 4px; }
 .specs b { font: 400 22px var(--serif); }
-.sizes { display: flex; gap: 10px; margin-bottom: 30px; }
+.sizes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
 .sizes span { border: 1px solid var(--hair-g); border-radius: 999px; padding: 8px 18px; font: 500 12px var(--sans); letter-spacing: .12em; color: var(--gold-l); }
 
 /* Brew it your way */
@@ -164,9 +172,52 @@ h2 em { color: var(--gold-l); }
 .brew h3 { font: 400 28px var(--serif); margin: 20px 0 6px; }
 .brew p { margin: 0; color: var(--muted-d); font-size: 15px; }
 
+/* Ceremony */
+.ceremony { margin-top: 90px; padding-top: 60px; border-top: 1px solid var(--hair-d); }
+.ceremony .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--hair-g); border-radius: 999px; font: 500 10.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-l); }
+.badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-l); }
+.rounds { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border-top: 1px solid var(--hair-d); }
+.rounds div { padding: 34px 28px 6px; border-left: 1px solid var(--hair-d); }
+.rounds div:first-child { border-left: 0; padding-left: 0; }
+.rounds i { font: italic 300 16px var(--serif); color: var(--gold-l); }
+.rounds h3 { font: 300 clamp(38px, 4vw, 54px)/1 var(--serif); margin: 10px 0 12px; }
+.rounds p { margin: 0; color: var(--muted-d); max-width: 20em; }
+.notes-row { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 46px; align-items: baseline; }
+.notes-row small { font: 500 10px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--muted-d); }
+.notes-row span { font: italic 300 30px var(--serif); color: var(--gold-l); }
+
+/* Passport card */
+.pcard { margin-top: 64px; display: grid; grid-template-columns: .95fr 1.05fr; background: var(--black); color: var(--cream); border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(184,149,46,.45); box-shadow: 0 50px 90px -50px rgba(21,18,13,.55); }
+.pcard .map { position: relative; min-height: 420px; background: radial-gradient(80% 80% at 40% 40%, #17201A, #0C110D); }
+.pcard .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pcard .map .tag { position: absolute; left: 16px; bottom: 14px; font: 500 10px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted-d); }
+.pcard .map .coord { position: absolute; right: 16px; top: 14px; font: 500 10px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-l); }
+.pcard .body { padding: 34px 34px 30px; }
+.pcard .hdr { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--hair-g); }
+.pcard .hdr b { font: 500 10.5px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-l); }
+.pcard .hdr span { font: 500 12px var(--sans); letter-spacing: .12em; color: var(--muted-d); }
+.pcard h3 { font: 300 38px/1.05 var(--serif); margin: 20px 0 4px; }
+.pcard .origin-line { color: var(--muted-d); font-size: 14px; margin: 0 0 18px; }
+.pcard dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; border-top: 1px solid var(--hair-d); }
+.pcard dl div { padding: 12px 0; border-bottom: 1px solid var(--hair-d); }
+.pcard dt { font: 500 9.5px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted-d); }
+.pcard dd { margin: 3px 0 0; font: 400 19px var(--serif); }
+.checks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+.checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 14px; align-items: start; }
+.checks .st { display: block; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--gold-l); margin-top: 2px; position: relative; }
+.checks .st.ok { background: var(--gold-l); }
+.checks .st.ok::after { content: ""; position: absolute; left: 5px; top: 2px; width: 5px; height: 9px; border: solid var(--black); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.checks .st.wait::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px dashed var(--gold-l); animation: spin 6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.checks b { font-weight: 500; }
+.checks small { display: block; color: var(--muted-d); font-size: 12.5px; }
+.pcard .src { margin: 18px 0 0; font-size: 11.5px; color: var(--muted-d); }
+
 /* Passport */
 .passport { padding: 140px 0; }
-.passport .cols { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: start; }
+.passport > .wrap.cols { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: start; }
 .steps-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); counter-reset: s; }
 .steps-list li { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--hair); }
 .steps-list li::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: italic 300 28px var(--serif); color: var(--gold); }
@@ -202,6 +253,7 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
 .field input, .field select { width: 100%; height: 50px; border-radius: 12px; border: 1px solid rgba(21,18,13,.2); background: #fff; padding: 0 16px; font: 400 16px var(--sans); color: var(--ink); }
 .field input:focus, .field select:focus { outline: 2px solid var(--gold-l); outline-offset: 0; border-color: var(--gold); }
 .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.room { margin-top: 12px; }
 .choice label { position: relative; border: 1px solid rgba(21,18,13,.2); border-radius: 12px; padding: 14px; cursor: pointer; background: #fff; font-size: 14px; line-height: 1.4; }
 .choice label b { display: block; font-weight: 500; margin-bottom: 2px; }
 .choice input { position: absolute; opacity: 0; }
@@ -225,8 +277,14 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   .split, .split.flip { grid-template-columns: 1fr; min-height: auto; }
   .split .photo, .split.flip .photo { order: -1; min-height: 0; height: 72vh; }
   .split .text, .split.flip .text { justify-content: flex-start; padding: 54px 32px 80px; }
-  .people .grid, .bag .cols, .passport .cols { grid-template-columns: 1fr; gap: 34px; }
+  .people .grid, .bag .cols, .passport > .wrap.cols { grid-template-columns: 1fr; gap: 34px; }
   .brew .grid { grid-template-columns: 1fr; }
+  .rounds { grid-template-columns: 1fr; }
+  .rounds div, .rounds div:first-child { border-left: 0; border-bottom: 1px solid var(--hair-d); padding: 26px 0; }
+  .pcard { grid-template-columns: 1fr; }
+  .pcard .map { min-height: 300px; }
+  .pcard .map .tag { right: 16px; line-height: 1.5; }
+  .pcard .map .coord { left: 16px; right: auto; }
   .brew .ph { aspect-ratio: 4/3; }
 }
 @media (max-width: 600px) {
@@ -250,6 +308,9 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   .people, .bag, .brew, .passport { padding: 100px 0; }
   .row2, .choice { grid-template-columns: 1fr; }
   .sheet { padding: 24px 22px 34px; }
+  .pcard .body { padding: 26px 22px; }
+  .notes-row span { font-size: 24px; }
+  .welcome span { font-size: 16px; }
 }
 </style>
 </head>
@@ -273,6 +334,7 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
     <div class="copy">
     <p class="label in-up d1">Single origin · Guji, Ethiopia</p>
     <h1 class="in-up d2">From the Guji sun <em>to your cup.</em></h1>
+    <div class="welcome hotel-only in-up d3" role="note"><b>Ethiopian Skylight Hotel × Naflet Coffee · AU Submission Day</b><span>From Ethiopia’s highland forests to all of Africa. Welcome to Addis Ababa.</span></div>
     <p class="sub in-up d3">Sun-dried on raised beds in the highlands of Guji, sealed in black and gold.</p>
     <div class="ctas in-up d4">
       <button class="btn btn-gold" type="button" data-order>Order a bag</button>
@@ -351,19 +413,21 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
 
 <section class="bag" id="bag">
   <div class="wrap cols">
-    <div class="shot reveal"><img src="img/bag-standing-480.webp" srcset="img/bag-standing-480.webp 480w, img/bag-standing-720.webp 720w" sizes="(max-width: 980px) 100vw, 520px" loading="lazy" decoding="async" alt="The Naflet Coffee bag, black with gold foil, Ethiopian single origin"></div>
+    <div class="shot reveal"><img src="img/merry-jar-480.webp" srcset="img/merry-jar-480.webp 480w, img/merry-jar-800.webp 800w, img/merry-jar-1066.webp 1066w" sizes="(max-width: 980px) 100vw, 520px" loading="lazy" decoding="async" alt="A glass jar of Naflet Merry Anaerobic whole-bean coffee with a green and gold label, beside a gold scoop"></div>
     <div class="reveal">
       <span class="label">The coffee</span>
-      <h2>Ethiopian. <em>Single origin.</em></h2>
-      <p class="lead">One region, one season, nothing blended in.</p>
+      <h2>Merry <em>Anaerobic.</em></h2>
+      <p class="lead">From Buku Sayisa in Hambela, Guji. One hillside, one season, nothing blended in.</p>
       <div class="specs">
-        <div><small>Origin</small><b>Guji, Ethiopia</b></div>
-        <div><small>Coffee</small><b>Single origin</b></div>
-        <div><small>Drying</small><b>Raised beds, sun-dried</b></div>
-        <div><small>Packed</small><b>Black and gold bag</b></div>
+        <div><small>Origin</small><b>Buku Sayisa, Hambela, Guji</b></div>
+        <div><small>Elevation</small><b>2,150–2,350 m</b></div>
+        <div><small>Process</small><b>Anaerobic</b></div>
+        <div><small>Roast</small><b>Medium-light</b></div>
+        <div><small>Tasting notes</small><b>Jasmine · Wild strawberry · Bergamot</b></div>
+        <div><small>Coffee</small><b>100% Arabica, whole bean</b></div>
       </div>
-      <div class="sizes" aria-label="Sizes"><span>500 g</span><span>1 kg</span></div>
-      <button class="btn btn-gold" type="button" data-order>Order a bag</button>
+      <div class="sizes" aria-label="Sizes"><span>100 g souvenir jar</span><span>250 g gift box</span><span>500 g</span><span>1 kg</span></div>
+      <button class="btn btn-gold" type="button" data-order>Order</button>
     </div>
   </div>
 </section>
@@ -375,6 +439,18 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
       <article class="reveal"><div class="ph"><img src="img/espresso-640.webp" srcset="img/espresso-640.webp 640w, img/espresso-1280.webp 1280w" sizes="(max-width: 980px) 100vw, 400px" loading="lazy" decoding="async" alt="Freshly ground coffee in an espresso portafilter"></div><h3>Espresso</h3><p>Ground fine, pulled short and strong.</p></article>
       <article class="reveal"><div class="ph"><img src="img/ground-spoon-640.webp" srcset="img/ground-spoon-640.webp 640w, img/ground-spoon-1280.webp 1280w" sizes="(max-width: 980px) 100vw, 400px" loading="lazy" decoding="async" alt="A spoon of freshly ground coffee on roasted beans"></div><h3>Fresh ground</h3><p>Grind just before brewing for the fullest aroma.</p></article>
       <article class="reveal"><div class="ph"><img src="img/iced-480.webp" srcset="img/iced-480.webp 480w, img/iced-720.webp 720w" sizes="(max-width: 980px) 100vw, 400px" loading="lazy" decoding="async" alt="Iced coffee with orange slices in front of Naflet bags"></div><h3>Over ice</h3><p>Brewed strong, poured over ice, finished with orange.</p></article>
+    </div>
+    <div class="ceremony" id="ceremony">
+      <div class="top reveal">
+        <div><span class="label">The Ethiopian coffee ceremony</span><h2>Three rounds, <em>one welcome.</em></h2></div>
+        <span class="badge hotel-only"><i></i>Ethiopian Skylight Hotel × Naflet Coffee</span>
+      </div>
+      <div class="rounds">
+        <div class="reveal"><i>The first round</i><h3>Abol</h3><p>The strongest cup, poured first, from freshly roasted and ground beans.</p></div>
+        <div class="reveal"><i>The second round</i><h3>Tona</h3><p>Water added to the same grounds: lighter, for conversation.</p></div>
+        <div class="reveal"><i>The third round</i><h3>Baraka</h3><p>The blessing. The gentlest cup, poured to close the ceremony.</p></div>
+      </div>
+      <div class="notes-row reveal"><small>In the cup</small><span>Jasmine</span><span>Wild strawberry</span><span>Bergamot</span></div>
     </div>
   </div>
 </section>
@@ -393,12 +469,56 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
         <path d="M84 101l11 11 22-24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <ol class="steps-list reveal">
+    <ol class="steps-list reveal" id="passport-steps">
       <li><div><b>The farms, mapped</b><small>Every plot that supplies the lot, located and outlined on site.</small></div></li>
       <li><div><b>Forest checked</b><small>Each plot checked against satellite forest data, as the EU requires.</small></div></li>
       <li><div><b>Farmers on record</b><small>Consent, deliveries and payments recorded for each farmer.</small></div></li>
       <li><div><b>Cleared for export</b><small>The lot passes seven export checks before it leaves Ethiopia.</small></div></li>
     </ol>
+  </div>
+  <div class="wrap">
+    <article class="pcard reveal" aria-label="Digital passport for batch NAF-2026-12">
+      <div class="map">
+        <svg viewBox="0 0 400 420" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(224,192,92,.07)"/></pattern>
+            <radialGradient id="glow"><stop offset="0" stop-color="rgba(224,192,92,.28)"/><stop offset="1" stop-color="rgba(224,192,92,0)"/></radialGradient>
+          </defs>
+          <rect width="400" height="420" fill="url(#grid)"/>
+          <g fill="none" stroke="rgba(130,170,135,.28)" stroke-width="1">
+            <path d="M-10 330 C60 300 120 330 190 300 S320 250 410 270"/>
+            <path d="M-10 290 C70 255 130 290 200 255 S320 205 410 225"/>
+            <path d="M-10 250 C80 210 140 250 210 210 S320 160 410 180"/>
+            <path d="M-10 210 C90 165 150 205 220 165 S320 115 410 135"/>
+            <path d="M-10 170 C100 120 160 160 230 120 S320 70 410 90"/>
+            <path d="M-10 130 C110 75 170 115 240 75 S330 25 410 45"/>
+          </g>
+          <circle cx="205" cy="205" r="120" fill="url(#glow)"/>
+          <path class="plot" d="M150 170 L238 148 L276 200 L250 262 L176 270 L140 222 Z" fill="rgba(224,192,92,.14)" stroke="#E0C05C" stroke-width="2" stroke-linejoin="round"/>
+          <g fill="#E0C05C"><circle cx="150" cy="170" r="3.5"/><circle cx="238" cy="148" r="3.5"/><circle cx="276" cy="200" r="3.5"/><circle cx="250" cy="262" r="3.5"/><circle cx="176" cy="270" r="3.5"/><circle cx="140" cy="222" r="3.5"/></g>
+          <path d="M60 380 h60" stroke="#A79C88" stroke-width="1.5"/><text x="60" y="372" fill="#A79C88" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">100 M</text>
+        </svg>
+        <span class="coord">Buku Sayisa · Hambela Wamena</span>
+        <span class="tag">Illustration · boundaries appear once mapped</span>
+      </div>
+      <div class="body">
+        <div class="hdr"><b>Beersheba digital passport</b><span>Batch NAF-2026-12</span></div>
+        <h3>Merry Anaerobic</h3>
+        <p class="origin-line">Naflet Coffee · Ethiopia</p>
+        <dl>
+          <div><dt>Kebele</dt><dd>Buku Sayisa</dd></div>
+          <div><dt>Woreda · Zone</dt><dd>Hambela Wamena · Guji</dd></div>
+          <div><dt>Elevation</dt><dd>2,150–2,350 m</dd></div>
+          <div><dt>Harvest</dt><dd>January 2026</dd></div>
+        </dl>
+        <ul class="checks">
+          <li><span class="st ok"></span><div><b>Origin declared</b><small>Kebele, woreda and zone recorded for the batch.</small></div></li>
+          <li><span class="st wait"></span><div><b>Plots being mapped</b><small>Farm boundaries are walked and drawn on site with the field app.</small></div></li>
+          <li><span class="st wait"></span><div><b>Forest check after 2020</b><small>Runs on each mapped plot against Hansen/UMD forest-loss data and the EU forest map of 2020.</small></div></li>
+        </ul>
+        <p class="src">The forest result is published here automatically once every plot of this batch has been checked.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -407,8 +527,8 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   <div class="wrap">
     <img class="emblem reveal" src="img/logo-gold-96.webp" srcset="img/logo-gold-96.webp 96w, img/logo-gold-320.webp 320w" alt="Naflet Coffee" width="1735" height="1736" loading="lazy">
     <h2 class="reveal">Bring Guji <em>home.</em></h2>
-    <p class="lead reveal">Order a 500 g or 1 kg bag. We will confirm the price and delivery with you.</p>
-    <button class="btn btn-gold reveal" type="button" data-order>Order a bag</button>
+    <p class="lead reveal">A 100 g souvenir jar, a 250 g gift box, or a 500 g or 1 kg bag. We will confirm the price and delivery with you.</p>
+    <button class="btn btn-gold reveal" type="button" data-order>Order</button>
   </div>
   <footer>
     <div class="wrap">
@@ -424,20 +544,23 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   <div class="sheet">
     <div class="top"><span class="label" style="color:var(--gold)">Order</span><button class="x" type="button" data-close aria-label="Close">&#10005;</button></div>
     <div id="formView">
-      <div class="item"><img src="img/bag-standing-480.webp" srcset="img/bag-standing-480.webp 480w, img/bag-standing-720.webp 720w" sizes="64px" loading="lazy" alt=""><div><b id="sheetTitle">Naflet Coffee</b><span>Ethiopian single origin · Guji</span></div></div>
+      <div class="item"><img src="img/merry-jar-480.webp" srcset="img/merry-jar-480.webp 480w, img/merry-jar-800.webp 800w, img/merry-jar-1066.webp 1066w" sizes="64px" loading="lazy" alt=""><div><b id="sheetTitle">Merry Anaerobic</b><span>Naflet Coffee · Buku Sayisa, Guji</span></div></div>
       <form id="orderForm" novalidate>
         <label class="field"><span>Your name</span><input name="name" autocomplete="name" required maxlength="120"></label>
         <div class="row2">
-          <label class="field"><span>Size</span><select name="size"><option value="500 g">500 g</option><option value="1 kg">1 kg</option></select></label>
-          <label class="field"><span>Bags</span><select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select></label>
+          <label class="field"><span>Size</span><select name="size"><option value="100 g souvenir jar">100 g souvenir jar</option><option value="250 g gift box">250 g gift box</option><option value="500 g bag">500 g bag</option><option value="1 kg bag">1 kg bag</option></select></label>
+          <label class="field"><span>How many</span><select name="qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select></label>
         </div>
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
         <label class="field"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
         <div class="field" role="radiogroup" aria-label="Where should it go?"><span>Where should it go?</span>
           <div class="choice">
+            <label class="hotel-only"><input type="radio" name="method" value="beankaffa"><b>Pick up</b>At Bean Kaffa</label>
+            <label class="hotel-only"><input type="radio" name="method" value="room"><b>To my room</b>Delivered to your Skylight room</label>
             <label><input type="radio" name="method" value="addis" checked><b>Addis Ababa</b>Delivered in the city</label>
             <label><input type="radio" name="method" value="abroad"><b>Abroad</b>Shipped to you</label>
           </div>
+          <label class="field room" id="roomField" hidden><span>Room number</span><input name="room" inputmode="numeric" maxlength="10" autocomplete="off"></label>
         </div>
         <label class="field"><span>Country</span><input name="country" autocomplete="country-name" required maxlength="80" value="Ethiopia"></label>
         <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -460,6 +583,14 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Hotel mode: the QR codes inside Ethiopian Skylight Hotel open the page with ?at=skylight.
+  const atHotel = new URLSearchParams(location.search).get('at') === 'skylight';
+  if (atHotel) {
+    document.body.classList.add('at-hotel');
+    const pick = document.querySelector('input[name=method][value=beankaffa]');
+    if (pick) pick.checked = true;
+  }
 
   // Statement: words light up as it scrolls through.
   const st = $('#statement');
@@ -536,6 +667,10 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   $$('[data-close]').forEach((b) => b.addEventListener('click', () => sheet.close()));
   sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
   sheet.addEventListener('close', () => opener && opener.focus());
+  const roomField = $('#roomField');
+  const syncRoom = () => { roomField.hidden = form.method.value !== 'room'; };
+  $$('input[name=method]', form).forEach((r) => r.addEventListener('change', syncRoom));
+  syncRoom();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -545,13 +680,15 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please check your email address.'; form.email.focus(); return; }
     if (!country) { err.textContent = 'Please add your country.'; form.country.focus(); return; }
     const qty = Number(form.qty.value), size = form.size.value;
-    const where = form.method.value === 'abroad' ? 'Ship abroad' : 'Deliver in Addis Ababa';
+    const method = form.method.value, room = form.room.value.trim();
+    if (method === 'room' && !room) { err.textContent = 'Please add your room number.'; form.room.focus(); return; }
+    const where = { beankaffa: 'Pick up at Bean Kaffa, Ethiopian Skylight Hotel', room: `Deliver to Skylight Hotel room ${room}`, abroad: 'Ship abroad', addis: 'Deliver in Addis Ababa' }[method];
     const payload = {
       role: 'other', name, email, country, phone: form.phone.value.trim(),
       company: 'Naflet Coffee',
-      volume: `${qty} × ${size} bag`,
-      source: 'demo:naflet',
-      message: `Naflet Coffee order request: ${qty} × ${size} bag (Ethiopian single origin, Guji).\n${where}.`,
+      volume: `${qty} × ${size}`,
+      source: atHotel ? 'demo:naflet:skylight' : 'demo:naflet',
+      message: `Naflet Coffee order request: ${qty} × ${size}, Merry Anaerobic (Buku Sayisa, Hambela, Guji).\n${where}.${atHotel ? '\nOrdered at Ethiopian Skylight Hotel (AU Submission Day).' : ''}`,
       website: form.website.value,
     };
     send.disabled = true; send.textContent = 'Sending…';
@@ -564,9 +701,10 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
         throw new Error(msg);
       }
       $('#doneName').textContent = `, ${name.split(' ')[0]}`;
-      $('#doneText').textContent = `Your request for ${qty} × ${size} is in. We will contact you at ${email} to confirm the price and ${form.method.value === 'abroad' ? 'shipping' : 'delivery'}.`;
+      const next = { beankaffa: 'when it is ready at Bean Kaffa', room: `to confirm delivery to room ${room}`, abroad: 'to confirm the price and shipping', addis: 'to confirm the price and delivery' }[method];
+      $('#doneText').textContent = `Your request for ${qty} × ${size} is in. We will contact you at ${email} ${next}.`;
       $('#formView').hidden = true; $('#doneView').hidden = false;
-      form.reset();
+      form.reset(); if (atHotel) form.querySelector('input[value=beankaffa]').checked = true; syncRoom();
     } catch (ex) {
       err.textContent = ex instanceof TypeError ? 'No connection right now. Please try again when you are back online.' : ex.message;
     } finally {

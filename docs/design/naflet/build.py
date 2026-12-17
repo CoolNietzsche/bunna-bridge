@@ -38,6 +38,7 @@ WIDTHS = {
     "beds-tall": [540, 810],
     "dried-rows": [540, 810],
     "logo-gold": [96, 320],
+    "merry-jar": [480, 800, 1066],
 }
 
 
