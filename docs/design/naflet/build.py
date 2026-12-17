@@ -65,8 +65,16 @@ def srcset(name):
 IMG = re.compile(r'src="\{\{IMG:([a-z-]+)\}\}"')
 SET = re.compile(r'srcset="\{\{SET:([a-z-]+)\}\}"')
 template = (HERE / "naflet-template.html").read_text()
+# Hambela Wamena woreda boundary (OpenStreetMap relation 21303831, simplified) and a local Leaflet copy.
+template = template.replace("{{WOREDA_GEOJSON}}", (HERE / "assets" / "hambela-wamena.geojson").read_text().strip())
+VENDOR = HERE / "vendor"
 
-preview = SET.sub(lambda m: f'srcset="{data_uri(m.group(1))}"', IMG.sub(lambda m: f'src="{data_uri(m.group(1))}"', template))
+
+def vendor_uri(name, mime):
+    return f"data:{mime};base64," + base64.b64encode((VENDOR / name).read_bytes()).decode()
+
+preview_t = template.replace("{{LEAFLET_JS}}", vendor_uri("leaflet.js", "text/javascript")).replace("{{LEAFLET_CSS}}", vendor_uri("leaflet.css", "text/css"))
+preview = SET.sub(lambda m: f'srcset="{data_uri(m.group(1))}"', IMG.sub(lambda m: f'src="{data_uri(m.group(1))}"', preview_t))
 (HERE / "naflet-preview.html").write_text(preview)
 print("preview", f"{len(preview) // 1024} KB")
 
@@ -79,7 +87,11 @@ for name, widths in WIDTHS.items():
         data = resized(name, w)
         (LIVE_DIR / "img" / f"{name}-{w}.webp").write_bytes(data)
         total += len(data)
+(LIVE_DIR / "vendor").mkdir()
+for f in ("leaflet.js", "leaflet.css"):
+    shutil.copy(VENDOR / f, LIVE_DIR / "vendor" / f)
+live_t = template.replace("{{LEAFLET_JS}}", "vendor/leaflet.js").replace("{{LEAFLET_CSS}}", "vendor/leaflet.css")
 live = SET.sub(lambda m: f'srcset="{srcset(m.group(1))}"',
-               IMG.sub(lambda m: f'src="img/{m.group(1)}-{WIDTHS[m.group(1)][0]}.webp" srcset="{srcset(m.group(1))}"', template))
+               IMG.sub(lambda m: f'src="img/{m.group(1)}-{WIDTHS[m.group(1)][0]}.webp" srcset="{srcset(m.group(1))}"', live_t))
 (LIVE_DIR / "index.html").write_text(live)
 print("live", LIVE_DIR, f"page {len(live) // 1024} KB, images {total // 1024} KB")

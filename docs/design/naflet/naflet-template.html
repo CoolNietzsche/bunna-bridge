@@ -191,8 +191,17 @@ body.at-hotel .hotel-only { display: revert !important; }
 .pcard { margin-top: 64px; display: grid; grid-template-columns: .95fr 1.05fr; background: var(--black); color: var(--cream); border-radius: 18px; overflow: hidden;
   border: 1px solid rgba(184,149,46,.45); box-shadow: 0 50px 90px -50px rgba(21,18,13,.55); }
 .pcard .map { position: relative; min-height: 420px; background: radial-gradient(80% 80% at 40% 40%, #17201A, #0C110D); }
-.pcard .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pcard .map #passMap { position: absolute; inset: 0; background: #0C110D; }
+.pcard .map::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 401;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(10,9,7,.55) 100%), linear-gradient(180deg, rgba(10,9,7,.45) 0%, transparent 18%, transparent 80%, rgba(10,9,7,.7) 100%); }
+.pcard .map .coord, .pcard .map .tag { z-index: 402; }
+.pcard .leaflet-control-attribution { background: rgba(10,9,7,.6) !important; color: #A79C88 !important; font: 400 9.5px var(--sans) !important; }
+.pcard .leaflet-control-attribution a { color: #C9BD9F !important; }
+.pcard .leaflet-control-zoom { border: 0 !important; margin: 0 14px 36px 0 !important; }
+.pcard .leaflet-control-zoom a { background: rgba(10,9,7,.75) !important; color: var(--gold-l) !important; border: 1px solid var(--hair-g) !important; }
+.pcard .map .tag { bottom: 40px; }
 .pcard .map .tag { position: absolute; left: 16px; bottom: 14px; font: 500 10px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted-d); }
+.pcard .map.nomap #passMap { background: radial-gradient(80% 80% at 40% 40%, #17201A, #0C110D); }
 .pcard .map .coord { position: absolute; right: 16px; top: 14px; font: 500 10px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-l); }
 .pcard .body { padding: 34px 34px 30px; }
 .pcard .hdr { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--hair-g); }
@@ -283,7 +292,8 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   .rounds div, .rounds div:first-child { border-left: 0; border-bottom: 1px solid var(--hair-d); padding: 26px 0; }
   .pcard { grid-template-columns: 1fr; }
   .pcard .map { min-height: 300px; }
-  .pcard .map .tag { right: 16px; line-height: 1.5; }
+  .pcard .map { min-height: 340px; }
+  .pcard .map .tag { right: 64px; bottom: 54px; line-height: 1.5; }
   .pcard .map .coord { left: 16px; right: auto; }
   .brew .ph { aspect-ratio: 4/3; }
 }
@@ -479,27 +489,9 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
   <div class="wrap">
     <article class="pcard reveal" aria-label="Digital passport for batch NAF-2026-12">
       <div class="map">
-        <svg viewBox="0 0 400 420" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(224,192,92,.07)"/></pattern>
-            <radialGradient id="glow"><stop offset="0" stop-color="rgba(224,192,92,.28)"/><stop offset="1" stop-color="rgba(224,192,92,0)"/></radialGradient>
-          </defs>
-          <rect width="400" height="420" fill="url(#grid)"/>
-          <g fill="none" stroke="rgba(130,170,135,.28)" stroke-width="1">
-            <path d="M-10 330 C60 300 120 330 190 300 S320 250 410 270"/>
-            <path d="M-10 290 C70 255 130 290 200 255 S320 205 410 225"/>
-            <path d="M-10 250 C80 210 140 250 210 210 S320 160 410 180"/>
-            <path d="M-10 210 C90 165 150 205 220 165 S320 115 410 135"/>
-            <path d="M-10 170 C100 120 160 160 230 120 S320 70 410 90"/>
-            <path d="M-10 130 C110 75 170 115 240 75 S330 25 410 45"/>
-          </g>
-          <circle cx="205" cy="205" r="120" fill="url(#glow)"/>
-          <path class="plot" d="M150 170 L238 148 L276 200 L250 262 L176 270 L140 222 Z" fill="rgba(224,192,92,.14)" stroke="#E0C05C" stroke-width="2" stroke-linejoin="round"/>
-          <g fill="#E0C05C"><circle cx="150" cy="170" r="3.5"/><circle cx="238" cy="148" r="3.5"/><circle cx="276" cy="200" r="3.5"/><circle cx="250" cy="262" r="3.5"/><circle cx="176" cy="270" r="3.5"/><circle cx="140" cy="222" r="3.5"/></g>
-          <path d="M60 380 h60" stroke="#A79C88" stroke-width="1.5"/><text x="60" y="372" fill="#A79C88" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">100 M</text>
-        </svg>
-        <span class="coord">Buku Sayisa · Hambela Wamena</span>
-        <span class="tag">Illustration · boundaries appear once mapped</span>
+        <div id="passMap" role="img" aria-label="Satellite view of Hambela Wamena woreda in Guji, with the woreda boundary outlined in gold"></div>
+        <span class="coord">Hambela Wamena · Guji</span>
+        <span class="tag">Satellite view · Buku Sayisa farm boundaries appear here once mapped</span>
       </div>
       <div class="body">
         <div class="hdr"><b>Beersheba digital passport</b><span>Batch NAF-2026-12</span></div>
@@ -590,6 +582,40 @@ dialog::backdrop { background: rgba(6,5,3,.66); backdrop-filter: blur(6px); -web
     document.body.classList.add('at-hotel');
     const pick = document.querySelector('input[name=method][value=beankaffa]');
     if (pick) pick.checked = true;
+  }
+
+  // Passport map: same satellite imagery as the platform's public lot stories, loaded only when near.
+  const LEAFLET = { js: '{{LEAFLET_JS}}', css: '{{LEAFLET_CSS}}' };
+  const WOREDA = {{WOREDA_GEOJSON}};
+  function loadLeaflet() {
+    return new Promise((resolve, reject) => {
+      if (window.L) return resolve(window.L);
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = LEAFLET.css; document.head.appendChild(css);
+      const js = document.createElement('script'); js.src = LEAFLET.js; js.onload = () => resolve(window.L); js.onerror = reject; document.head.appendChild(js);
+    });
+  }
+  function drawPassMap(L) {
+    const el = document.getElementById('passMap');
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    const map = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, dragging: !coarse, tap: false, zoomSnap: 0.25 });
+    map.zoomControl.setPosition('bottomright');
+    map.attributionControl.setPrefix('Leaflet');
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 17, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics · Boundary © OpenStreetMap contributors',
+    }).addTo(map);
+    const area = L.geoJSON(WOREDA, { style: { color: '#E0C05C', weight: 2, opacity: .95, fillColor: '#E0C05C', fillOpacity: .07 } }).addTo(map);
+    const target = area.getBounds();
+    map.setView(target.getCenter(), 7);
+    setTimeout(() => (reduce ? map.fitBounds(target, { padding: [28, 28] }) : map.flyToBounds(target, { padding: [28, 28], duration: 2.4 })), 350);
+  }
+  const passEl = document.getElementById('passMap');
+  if (passEl && 'IntersectionObserver' in window) {
+    const mo = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      mo.disconnect();
+      loadLeaflet().then(drawPassMap).catch(() => { passEl.closest('.map').classList.add('nomap'); });
+    }, { rootMargin: '300px 0px' });
+    mo.observe(passEl);
   }
 
   // Statement: words light up as it scrolls through.
